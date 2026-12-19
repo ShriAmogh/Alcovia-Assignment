@@ -30,6 +30,20 @@ Open `http://localhost:5173` and sign in with a sample ID (e.g. `P001` / `parent
 .venv/bin/python -m pytest -v
 ```
 
+## Tools (`POST /tools/{tool_name}`)
+
+### Read-Only Tools
+- `list_students`: List students the caller is authorized to act for, optionally filtered by `name`.
+- `get_roadmap`: Fetch goals and milestones for an authorized `student_id`.
+- `list_sessions`: List sessions for an authorized `student_id` (`status`: `upcoming`, `past`, or omitted).
+- `get_progress`: Fetch dated progress entries for an authorized `student_id` (optional inclusive `from` / `to` dates).
+- `search_faqs`: Search program FAQs by `query` (excludes `internal` FAQs for `teen` and `parent` callers).
+
+### Action Tools (appended to `actions_log.jsonl`)
+- `reschedule_session`: Move a `scheduled` session to a future timezone-aware ISO-8601 `new_datetime`.
+- `escalate_to_coach`: Create a task for the student's assigned coach with `reason` and `summary`.
+- `log_feedback`: Record program feedback or a complaint for an authorized `student_id`.
+
 ## Architecture
 
 - `app/main.py`: Thin FastAPI routes (`GET /health`, `GET /tools`, `POST /tools/{tool_name}`, `POST /reset`, plus `/auth/login`, `/chat`, `/chat/stream`, and `/coach/tasks` for the UI).
