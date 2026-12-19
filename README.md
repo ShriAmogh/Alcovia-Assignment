@@ -62,3 +62,8 @@ Open `http://localhost:5173` and sign in with a sample ID (e.g. `P001` / `parent
 3. **Sensitive Fields:** `sessions.json` contains `internal_note` and `mentor_id`; `students.json` contains `phone`, `parent_ids`, `joined_on`; `progress_logs.json` contains `logged_by`. All responses use explicit field allowlists.
 4. **FAQ Audience Filtering:** `faqs.json` includes `audience: "internal"` entries, excluded for `teen` and `parent` callers.
 5. **Time & Timezones:** All comparisons use `meta.json`'s `now` (`2026-12-21T10:00:00+05:30`) rather than the system clock.
+
+## Sample Screenshots
+
+![Parent Chat View](docs/screenshots/parent-chat.png)
+![Coach View with Escalated Tasks](docs/screenshots/coach-view.png)
