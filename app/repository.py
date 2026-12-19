@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 from threading import Lock
@@ -10,7 +11,7 @@ from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-ACTIONS_LOG_PATH = BASE_DIR / "actions_log.jsonl"
+ACTIONS_LOG_PATH = Path("/tmp/actions_log.jsonl") if os.getenv("VERCEL") else BASE_DIR / "actions_log.jsonl"
 
 
 def parse_iso_datetime(value: str) -> datetime:

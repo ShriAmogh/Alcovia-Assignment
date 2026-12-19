@@ -1,0 +1,52 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "app.main:app"
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/tools",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/tools/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/reset",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/auth/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/chat",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/chat/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/coach/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "frontend" }
+    }
+  ]
+}
