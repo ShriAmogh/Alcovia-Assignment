@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.venv/
+venv/
+
+# Python cache & tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Runtime / OS files
+actions_log.jsonl
+.DS_Store
+
+#SKILLS
+.agents/
+AGENTS.md
+assignment.md
+
